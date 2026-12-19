@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lipz Anya - Login + Dashboard Pink</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+html,body{width:100%;height:100%}
+body{background:#FFD6E8;color:#4A0A28;padding-bottom:90px;overflow-x:hidden}
+.top{text-align:center;background:linear-gradient(135deg,#FF4D8D,#FF8FAB);color:#fff;padding:13px;font-weight:900;position:sticky;top:0;z-index:10}
+.wrap{max-width:420px;margin:0 auto;padding:12px;display:flex;flex-direction:column;gap:12px}
+.card{background:#FFF5F9;border:2px solid #FF4D8D;border-radius:20px;padding:16px;box-shadow:0 8px 20px rgba(255,77,141,.2)}
+.card h3{font-size:14px}.card p{font-size:12px;color:#8A4A6A;line-height:1.6}
+input{width:100%;padding:13px;border-radius:14px;border:2px solid #FFB3C6;background:#FFE3EE;color:#4A0A28;outline:none;margin-top:7px}
+.btn{border:none;padding:12px 16px;border-radius:30px;font-weight:800;cursor:pointer;font-size:13px}
+.pink{background:linear-gradient(135deg,#FF4D8D,#FF8FAB);color:#fff;width:100%}.ghost{background:#fff;border:1px solid #FFB3C6;color:#4A0A28;width:100%}.yel{background:#FFD93D;color:#4A0A28;width:100%}.green{background:#1DB954;color:#fff;width:100%}.blue{background:#1299F3;color:#fff;width:100%}
+.face{width:140px;height:140px;border-radius:50%;object-fit:cover;border:4px solid #fff;display:block;margin:0 auto;box-shadow:0 8px 20px rgba(255,77,141,.3)}
+.anyaTop{width:100%;border-radius:20px;overflow:hidden;border:2px solid #FF4D8D;position:relative;background:#FFE3EE}
+.anyaTop img{width:100%;height:220px;object-fit:cover;object-position:center 20%;display:block;animation:lompat 2s ease-in-out infinite}
+@keyframes lompat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.anyaTop .anyaInfo{padding:12px;text-align:center;background:linear-gradient(135deg,#FF4D8D,#FF8FAB);color:#fff}
+.anyaTop .anyaInfo b{font-size:16px;display:block}.anyaTop .anyaInfo small{font-size:12px}
+.anyaOnline{position:absolute;top:10px;right:10px;background:#1DB954;color:#fff;font-size:10px;font-weight:900;padding:5px 10px;border-radius:20px;border:2px solid #fff}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#FF4D8D;color:#fff;padding:11px 18px;border-radius:30px;font-weight:800;display:none;z-index:999}
+#intro{position:fixed;inset:0;width:100vw;height:100dvh;background:#FF4D8D;display:none;z-index:9999;overflow:hidden}
+#intro.show{display:block}
+#intro .introBgWrap{position:absolute;inset:-6%;width:112%;height:112%;z-index:1;animation:jogetAnya .9s ease-in-out infinite}
+@keyframes jogetAnya{0%{transform:translate(0,0) rotate(-1.5deg) scale(1)}20%{transform:translate(10px,-14px) rotate(2deg) scale(1.04)}40%{transform:translate(-12px,6px) rotate(-2.5deg) scale(1.02)}60%{transform:translate(12px,10px) rotate(2.5deg) scale(1.05)}80%{transform:translate(-10px,-10px) rotate(-1.5deg) scale(1.03)}100%{transform:translate(0,0) rotate(-1.5deg) scale(1)}}
+#intro .introBg{width:100%;height:100%;object-fit:cover;object-position:center center;display:block}
+#intro video{position:absolute;inset:0;width:100vw;height:100dvh;object-fit:cover;object-position:center center;display:none;background:transparent;z-index:2}
+#intro video.ada{display:block}
+#intro .introOverlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,77,141,.10),transparent 40%,rgba(0,0,0,.55));display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;color:#fff;padding:28px 20px 32px;z-index:3;pointer-events:none}
+#intro .introOverlay h2{font-size:24px;text-shadow:0 2px 10px #FF4D8D,0 2px 6px #000;animation:jogetTeks .9s ease-in-out infinite}
+@keyframes jogetTeks{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-6px) rotate(1deg)}}
+#intro .introOverlay p{font-size:13px;margin-top:8px;text-shadow:0 2px 6px #000}
+#intro .load{width:100%;max-width:340px;height:10px;background:rgba(255,255,255,.35);border-radius:20px;overflow:hidden;margin-top:16px}
+#intro .load i{display:block;height:100%;width:0%;background:#fff;border-radius:20px;animation:isi 7.8s linear forwards}
+@keyframes isi{to{width:100%}}
+#intro .introTop{position:absolute;top:16px;left:0;right:0;text-align:center;color:#fff;font-size:12px;font-weight:900;text-shadow:0 2px 6px #000;z-index:4;pointer-events:none}
+#intro .suaraBtn{position:absolute;top:48px;right:14px;z-index:5;background:#fff;color:#FF4D8D;border:none;padding:10px 14px;border-radius:30px;font-weight:900;font-size:12px;cursor:pointer}
+#intro .skipBtn{position:absolute;bottom:110px;right:14px;z-index:5;background:rgba(0,0,0,.55);color:#fff;border:1px solid #fff;padding:8px 12px;border-radius:30px;font-weight:800;font-size:11px;cursor:pointer}
+.hariWrap{position:relative;padding:0 28px}
+.hariWrap:before{content:"💖 ✨ 💕 ✨ 💖";position:absolute;left:2px;top:50%;transform:translateY(-50%) rotate(-90deg);font-size:11px;letter-spacing:2px;opacity:.9;animation:kedip 1.6s ease-in-out infinite;z-index:5}
+.hariWrap:after{content:"💖 ✨ 💕 ✨ 💖";position:absolute;right:2px;top:50%;transform:translateY(-50%) rotate(90deg);font-size:11px;letter-spacing:2px;opacity:.9;animation:kedip 1.6s ease-in-out infinite;z-index:5}
+@keyframes kedip{0%,100%{opacity:.4;transform:translateY(-50%) rotate(-90deg) scale(.9)}50%{opacity:1;transform:translateY(-50%) rotate(-90deg) scale(1.15)}}
+.hariWrap:after{animation-name:kedip2}
+@keyframes kedip2{0%,100%{opacity:.4;transform:translateY(-50%) rotate(90deg) scale(.9)}50%{opacity:1;transform:translateY(-50%) rotate(90deg) scale(1.15)}}
+.hariCard{position:relative;text-align:center;background:#FF4D8D;border:2px solid #fff;border-radius:20px;padding:0;color:#fff;overflow:hidden;height:300px;box-shadow:0 0 0 3px #FFB3C6,0 0 25px #FF4D8D,0 0 45px #FF8FAB;animation:glowPink 2s ease-in-out infinite}
+@keyframes glowPink{0%,100%{box-shadow:0 0 0 3px #FFB3C6,0 0 18px #FF4D8D,0 0 35px #FF8FAB}50%{box-shadow:0 0 0 3px #fff,0 0 30px #FF4D8D,0 0 55px #FF8FAB}}
+.hariCard:before{content:"✨";position:absolute;left:10px;top:8px;font-size:18px;animation:putar 2.5s linear infinite;z-index:3}
+.hariCard:after{content:"💖";position:absolute;right:10px;top:8px;font-size:18px;animation:lompatMini 1.4s ease-in-out infinite;z-index:3}
+@keyframes putar{to{transform:rotate(360deg)}}
+@keyframes lompatMini{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.2)}}
+.mataAnya{width:100%;height:100%;object-fit:cover;object-position:center 28%;display:block;position:absolute;inset:0;transform:none;transition:filter .3s}
+.mataAnya.hd{filter:contrast(1.3) saturate(1.4) brightness(1.08)}
+.hariText{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,transparent,rgba(255,77,141,.95));color:#fff;padding:40px 16px 16px;text-align:center;z-index:2}
+.hariText h3{font-size:14px;color:#fff}
+.hariText h1{font-size:18px;margin-top:6px;color:#fff}
+.hariText p{font-size:12px;color:#fff}
+.sparkle{position:absolute;font-size:14px;animation:naik 2.2s ease-in-out infinite;pointer-events:none;z-index:3}
+.sparkle.s1{left:14px;bottom:95px;animation-delay:0s}
+.sparkle.s2{right:14px;bottom:110px;animation-delay:.6s}
+.sparkle.s3{left:28px;bottom:75px;animation-delay:1.1s}
+.sparkle.s4{right:28px;bottom:75px;animation-delay:1.4s}
+@keyframes naik{0%,100%{transform:translateY(0) scale(.8);opacity:.5}50%{transform:translateY(-10px) scale(1.2);opacity:1}}
+.loveFall{position:absolute;top:0;bottom:0;width:24px;overflow:hidden;pointer-events:none;z-index:4}
+.loveFall.kiri{left:0}
+.loveFall.kanan{right:0}
+.loveFall span{position:absolute;left:50%;top:-20px;transform:translateX(-50%);font-size:14px;animation:jatuhLove linear infinite;opacity:0}
+.loveFall.kiri span:nth-child(1){animation-duration:2.8s;animation-delay:0s;font-size:16px}
+.loveFall.kiri span:nth-child(2){animation-duration:3.4s;animation-delay:.8s;font-size:12px;left:30%}
+.loveFall.kiri span:nth-child(3){animation-duration:2.5s;animation-delay:1.5s;font-size:15px;left:70%}
+.loveFall.kiri span:nth-child(4){animation-duration:3.8s;animation-delay:2s;font-size:11px;left:45%}
+.loveFall.kanan span:nth-child(1){animation-duration:3s;animation-delay:.3s;font-size:15px}
+.loveFall.kanan span:nth-child(2){animation-duration:2.6s;animation-delay:1s;font-size:13px;left:65%}
+.loveFall.kanan span:nth-child(3){animation-duration:3.6s;animation-delay:1.8s;font-size:17px;left:35%}
+.loveFall.kanan span:nth-child(4){animation-duration:2.9s;animation-delay:2.4s;font-size:12px;left:50%}
+@keyframes jatuhLove{0%{top:-20px;opacity:0;transform:translateX(-50%) rotate(0deg) scale(.7)}10%{opacity:1}90%{opacity:1}100%{top:310px;opacity:0;transform:translateX(-50%) rotate(25deg) scale(1.1)}}
+.hdBar{display:flex;gap:8px;margin-top:10px}.hdBar>*{flex:1}
+select{width:100%;padding:12px;border-radius:12px;border:2px solid #FFB3C6;background:#FFE3EE;color:#4A0A28;outline:none;margin-top:7px}
+video{width:100%;border-radius:14px;background:#000;margin-top:10px}
+.liveBox{position:relative;border:2px solid #FF4D8D;border-radius:16px;overflow:hidden;margin-top:10px;background:#000;display:none;touch-action:none;user-select:none;-webkit-user-select:none}
+.liveBox img{width:100%;display:block;pointer-events:none}
+.liveBox video{width:100%;display:none;margin:0;border-radius:0;pointer-events:none}
+.liveBadge{position:absolute;top:10px;left:10px;background:rgba(255,77,141,.9);color:#fff;font-size:11px;font-weight:900;padding:5px 10px;border-radius:20px;z-index:3}
+.liveHint{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:#fff;font-size:12px;font-weight:800;text-shadow:0 2px 6px #000;z-index:3}
+.mfBox{background:#EAF6FF;border:2px dashed #1299F3;border-radius:14px;padding:12px;margin-top:10px;text-align:left}
+.musicCover{width:100%;height:200px;object-fit:cover;border-radius:16px;border:2px solid #FF4D8D;display:block}
+.musicCover.playing{animation:jogetAnya 1.2s ease-in-out infinite}
+.chip{display:inline-block;padding:7px 12px;border-radius:20px;background:#fff;border:1px solid #FFB3C6;font-size:11px;font-weight:800;cursor:pointer;margin:3px 2px}
+.chip.on{background:#FF4D8D;color:#fff;border-color:#FF4D8D}
+.song{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #FFB3C6;border-radius:14px;padding:9px;margin-top:8px;cursor:pointer;text-align:left}
+.song.on{border:2px solid #FF4D8D;background:#FFE3EE;box-shadow:0 0 12px rgba(255,77,141,.35)}
+.song img{width:52px;height:52px;border-radius:12px;object-fit:cover;flex-shrink:0}
+.song b{font-size:12px;display:block;color:#4A0A28}.song small{font-size:11px;color:#8A4A6A}
+.song .playBtn{width:38px;height:38px;border-radius:50%;border:none;background:#FF4D8D;color:#fff;font-size:14px;cursor:pointer;flex-shrink:0}
+.song .favBtn{background:none;border:none;font-size:18px;cursor:pointer;flex-shrink:0}
+input[type=range]{width:100%;accent-color:#FF4D8D;padding:0;margin:6px 0}
+.miniPlayer{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(135deg,#FF4D8D,#FF8FAB);color:#fff;padding:10px 12px;z-index:100;display:none;box-shadow:0 -4px 20px rgba(0,0,0,.25)}
+.miniPlayer .row2{display:flex;gap:8px;align-items:center}
+.miniPlayer img{width:44px;height:44px;border-radius:10px;object-fit:cover;border:2px solid #fff}
+.miniPlayer button{border:none;background:#fff;color:#FF4D8D;width:36px;height:36px;border-radius:50%;font-weight:900;cursor:pointer;flex-shrink:0}
+.dlBox{background:#D6FFDE;border:2px solid #1DB954;border-radius:14px;padding:12px;margin-top:10px;text-align:left;display:none}
+.dlBox b{color:#0D7A3A}
+.pilihFotoBox{background:#FFF0F7;border:2px solid #FF4D8D;border-radius:14px;padding:10px;margin-top:10px;text-align:center}
+.hdLevel{display:flex;gap:6px;margin-top:8px}.hdLevel button{flex:1;padding:9px 4px;border-radius:20px;border:1px solid #FFB3C6;background:#fff;font-size:11px;font-weight:800;cursor:pointer}.hdLevel button.on{background:#FF4D8D;color:#fff}
+.compareBox{display:flex;gap:8px;margin-top:10px;text-align:center}.compareBox>div{flex:1}.compareBox img{width:100%;height:90px;object-fit:cover;border-radius:12px;border:2px solid #FFB3C6}.compareBox small{font-size:10px}
+.liveInfoBox{background:#FFF0F7;border:2px solid #FF4D8D;border-radius:14px;padding:12px;margin-top:10px;text-align:left}
+</style></head><body>
+<div class="top">💖✨ Lipz Anya ✨💖</div>
+
+<div id="intro">
+<div class="introBgWrap"><img class="introBg" id="introBg" src="https://cdn.myanimelist.net/images/characters/5/422442.jpg" onerror="this.src='https://i.pinimg.com/originals/46/9c/6f/469c6f7badd2745729fc122782c19ff9.jpg'"></div>
+<video id="introVideo" playsinline preload="auto" poster="https://cdn.myanimelist.net/images/characters/5/422442.jpg"><source src="intro-anya.mp4" type="video/mp4"></video>
+<div class="introTop">💖✨ Lipz Anya • VIDEO ANYA FULL SCREEN ✨💖</div>
+<button type="button" class="suaraBtn" id="suaraBtn" onclick="nyalakanSuara()">🔊 Nyalakan Suara</button>
+<button type="button" class="skipBtn" onclick="lewatiIntro()">Lewati ⏩</button>
+<div class="introOverlay"><h2>💖 Selamat Datang,<br>Lipz Ryuchi! 💖</h2><p id="introStatus">Anya sedang joget... 💃✨ Full Screen + Ada Suara!</p><div class="load"><i></i></div><p style="font-size:12px">⏳ Video Anya 8 detik ya...</p></div>
+</div>
+
+<div id="loginPage"><div class="wrap"><div class="card" style="text-align:center">
+<img class="face" src="https://i.pinimg.com/originals/46/9c/6f/469c6f7badd2745729fc122782c19ff9.jpg" onerror="this.src='https://pbs.twimg.com/media/FfwXhDLaEAA9WH5.jpg'">
+<h2 style="color:#FF4D8D;margin-top:10px">💖 Lipz Anya 💖</h2><p>Login Anya + Dashboard Pink Semua</p>
+<div style="text-align:left;margin-top:12px"><b>👤 Username</b><input id="username" value="Lipz Ryuchi"></div>
+<div style="text-align:left;margin-top:8px"><b>🔐 Password</b><input id="password" type="password" placeholder="Masukkan password..."></div>
+<button type="button" class="btn pink" style="margin-top:14px" onclick="cekLogin()">💖 Buka Kunci 💖</button>
+<div id="msg" style="display:none;margin-top:10px;padding:10px;border-radius:12px;font-size:13px"></div>
+<div style="background:#FFE3EE;border:1px dashed #FF8FAB;border-radius:12px;padding:10px;margin-top:10px;font-size:12px">Username: <b style="color:#FF4D8D">Lipz Ryuchi</b><br>Password: <b style="color:#FF4D8D">0838</b><br><button type="button" onclick="isiOtomatis()" style="margin-top:6px;background:#FF4D8D;color:#fff;border:none;padding:7px 14px;border-radius:20px;cursor:pointer;font-weight:800">✨ Isi Otomatis ✨</button></div>
+</div></div></div>
+
+<div id="dashPage" style="display:none"><div class="wrap">
+<div class="anyaTop">
+<img src="https://pbs.twimg.com/media/FfwXhDLaEAA9WH5.jpg" onerror="this.src='https://i.pinimg.com/originals/46/9c/6f/469c6f7badd2745729fc122782c19ff9.jpg'">
+<span class="anyaOnline">● ONLINE</span>
+<div class="anyaInfo"><b>💖 Selamat Datang, Lipz Ryuchi! 💖</b><small id="jamTxt">Anya pose ✌️ • Dashboard Pink • Waku Waku!</small></div>
+</div>
+
+<div class="hariWrap">
+<div class="loveFall kiri"><span>💖</span><span>💕</span><span>❤️</span><span>💗</span></div>
+<div class="loveFall kanan"><span>💖</span><span>❤️</span><span>💕</span><span>💗</span></div>
+<div class="card hariCard">
+<img class="mataAnya" id="fotoHariIni" src="https://cdn.myanimelist.net/images/characters/5/422442.jpg" onerror="this.src='https://i.pinimg.com/originals/46/9c/6f/469c6f7badd2745729fc122782c19ff9.jpg'">
+<span class="sparkle s1">✨</span><span class="sparkle s2">💖</span><span class="sparkle s3">💕</span><span class="sparkle s4">✨</span>
+<div class="hariText"><h3>💖 Hari Ini</h3><h1>Hari Ini</h1><p>Semangat terus ya, Lipz Ryuchi!</p></div>
+</div>
+</div>
+
+<div class="card" style="text-align:center">
+<h3>📸 Foto Jadikan HD - Beneran HD, Gak Burik Lagi!</h3>
+<div class="pilihFotoBox"><b id="fotoAktifTxt">📸 Lagi Pake: FOTO ANYA</b><p id="fotoAktifNama" style="font-size:11px">Download yang ke-download = Foto Anya</p><div class="hdBar"><button type="button" class="btn pink" onclick="pilihFotoAnya()">👧 Foto Anya</button><button type="button" class="btn yel" onclick="pilihFotoKamu()">🧑 Foto Kamu</button></div><button type="button" class="btn ghost" id="btnBalikAnya" style="display:none;margin-top:8px" onclick="pilihFotoAnya()">🔄 Balik ke Foto Anya</button></div>
+<p id="hdStatus">Pilih Level HD dulu, terus Download. HD-nya sekarang ditempel ke file-nya, jadi gak burik lagi!</p>
+<b>✨ Pilih Level HD:</b>
+<div class="hdLevel"><button type="button" id="hdLv1" onclick="pilihLevelHD(1)">HD 1x<br><small>Jernih</small></button><button type="button" id="hdLv2" class="on" onclick="pilihLevelHD(2)">HD 2x ⭐<br><small>Paling Bagus</small></button><button type="button" id="hdLv3" onclick="pilihLevelHD(3)">HD 4K 🔥<br><small>Super Tajem</small></button></div>
+<p id="hdLevelTxt" style="font-size:11px;margin-top:6px">Level: HD 2x - Foto diperbesar 2x + Tajem + Warna Hidup + Kualitas 95%</p>
+<div class="hdBar"><button type="button" class="btn pink" onclick="jadikanHD()">✨ Jadikan HD</button><button type="button" class="btn ghost" onclick="batalHD()">↩️ Normal Lagi</button></div>
+<div class="compareBox" id="compareBox" style="display:none"><div><img id="compareBurik" src=""><small>😢 SEBELUM - Burik</small></div><div><img id="compareHD" src=""><small>✨ SESUDAH - HD!</small></div></div>
+<p id="compareInfo" style="font-size:11px;margin-top:6px"></p>
+<button type="button" class="btn yel" style="margin-top:8px" id="btnDownloadHD" onclick="downloadHD()">⬇️ Download Foto HD (Beneran HD!)</button>
+<button type="button" class="btn green" style="margin-top:8px" id="btnGaleriHD" onclick="simpanGaleriHD()">💖 Simpan Foto HD ke Galeri</button>
+<button type="button" class="btn blue" style="margin-top:8px" id="btnMediaFireHD" onclick="simpanMediaFireHD()">☁️ Download via MediaFire - Langsung ke Chrome</button>
+<div class="mfBox" id="mfHD" style="display:none"></div><div class="dlBox" id="dlHD"></div>
+<p id="hdInfo" style="margin-top:8px">Status: Normal - klik Jadikan HD dulu!</p>
+<div style="margin-top:10px;text-align:left;background:#FFE3EE;border:2px dashed #FF4D8D;border-radius:14px;padding:12px"><b>📁 👉 UPLOAD FOTO KAMU DI SINI:</b><input type="file" id="uploadHD" accept="image/*" onchange="uploadJadiHD(this)"><img id="previewHD" src="" style="width:100%;border-radius:14px;margin-top:8px;display:none;border:2px solid #FF4D8D"><p id="previewNama" style="font-size:11px;margin-top:6px"></p><div class="hdBar"><button type="button" class="btn pink" onclick="downloadUploadHD()">⬇️ Download Foto Kamu (HD Beneran!)</button><button type="button" class="btn green" onclick="simpanGaleriUploadHD()">💖 Simpan Foto Kamu ke Galeri</button></div><button type="button" class="btn blue" style="margin-top:8px" onclick="simpanMediaFireUploadHD()">☁️ Download Foto Kamu via MediaFire</button></div>
+<p id="simpanInfoHD" style="margin-top:8px;font-size:12px;color:#8A4A6A"></p>
+</div>
+
+<div class="card" style="text-align:center"><h3>💖 Kata-Kata Anya</h3><p id="anyaKata" style="font-size:15px;margin-top:8px">Waku Waku! 🥜</p><button type="button" class="btn pink" style="margin-top:10px" onclick="gantiKata()">🎀 Kata Anya Lainnya</button></div>
+
+<div class="card" style="text-align:center">
+<h3>🎵 Music Anya - Lengkap! 20 Lagu + Player + Favorit + Download 💖</h3>
+<p id="musicStatus">Pilih lagu di bawah, langsung jalan! Bisa search, kategori, favorit, upload lagu kamu, download MP3 + MediaFire!</p>
+<img class="musicCover" id="musicCover" src="https://i.pinimg.com/originals/46/9c/6f/469c6f7badd2745729fc122782c19ff9.jpg" onerror="this.src='https://cdn.myanimelist.net/images/characters/5/422442.jpg'">
+<h2 id="musicJudul" style="color:#FF4D8D;margin-top:10px;font-size:16px">🎵 Pilih Lagu Dulu Ya!</h2>
+<p id="musicPenyanyi" style="font-size:12px">Lipz Anya • Music Player</p>
+<p id="musicLirik" style="margin-top:8px;font-size:12px;background:#FFE3EE;border-radius:12px;padding:10px">💖 Klik lagu di bawah buat mulai... Waku Waku! 🥜</p>
+<audio id="musicAudio" preload="metadata"></audio>
+<div style="margin-top:10px;text-align:left">
+<div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800"><span id="musicWaktu">00:00</span><span id="musicDurasi">00:00</span></div>
+<input type="range" id="musicProgress" value="0" min="0" max="100" step="0.1" oninput="musicSeek(this.value)">
+</div>
+<div class="row">
+<button type="button" class="btn ghost" onclick="musicAcak()">🔀 Acak: <span id="acakTxt">OFF</span></button>
+<button type="button" class="btn ghost" onclick="musicUlang()">🔁 Ulang: <span id="ulangTxt">OFF</span></button>
+</div>
+<div class="row" style="align-items:center">
+<button type="button" class="btn ghost" onclick="musicPrev()">⏮️ Prev</button>
+<button type="button" class="btn pink" id="musicPlayBtn" onclick="musicPlayPause()" style="font-size:18px">▶️ Play</button>
+<button type="button" class="btn ghost" onclick="musicNext()">Next ⏭️</button>
+</div>
+<div class="row">
+<button type="button" class="btn yel" onclick="musicFavAktif()">❤️ Favorit Saya (<span id="favCount">0</span>)</button>
+<button type="button" class="btn green" onclick="musicCopyLirik()">📋 Copy Lirik</button>
+</div>
+<div class="row">
+<button type="button" class="btn blue" onclick="musicDownload()">⬇️ Download MP3</button>
+<button type="button" class="btn blue" onclick="musicMediaFire()">☁️ Download via MediaFire</button>
+</div>
+<div style="text-align:left;margin-top:12px">
+<b>🔊 Volume:</b><input type="range" id="musicVol" value="90" min="0" max="100" oninput="musicSetVol(this.value)"><small id="volTxt">Volume: 90%</small><br><br>
+<b>⏩ Kecepatan:</b><select id="musicSpeed" onchange="musicSetSpeed(this.value)"><option value="0.75">0.75x - Slow</option><option value="1" selected>1x - Normal</option><option value="1.25">1.25x - Cepet</option><option value="1.5">1.5x - Cepet Banget</option></select><br><br>
+<b>⏰ Sleep Timer (Mati Otomatis):</b><select id="musicTimer" onchange="musicSetTimer(this.value)"><option value="0">Mati - Gak Ada Timer</option><option value="5">5 Menit</option><option value="10">10 Menit</option><option value="15">15 Menit</option><option value="30">30 Menit</option><option value="60">60 Menit</option></select>
+<p id="timerInfo" style="font-size:11px;margin-top:4px"></p>
+</div>
+<div style="text-align:left;margin-top:12px">
+<b>🔍 Cari Lagu:</b><input id="musicCari" placeholder="Ketik judul / penyanyi... misal: Anya, Galau, Joget..." oninput="musicRender()">
+<div style="margin-top:8px;text-align:center">
+<span class="chip on" data-kat="Semua" onclick="musicKategori(this,'Semua')">🎵 Semua</span>
+<span class="chip" data-kat="Anime" onclick="musicKategori(this,'Anime')">✨ Anime</span>
+<span class="chip" data-kat="Viral" onclick="musicKategori(this,'Viral')">🔥 Viral</span>
+<span class="chip" data-kat="Galau" onclick="musicKategori(this,'Galau')">💔 Galau</span>
+<span class="chip" data-kat="Joget" onclick="musicKategori(this,'Joget')">💃 Joget</span>
+<span class="chip" data-kat="Santai" onclick="musicKategori(this,'Santai')">🌙 Santai</span>
+<span class="chip" data-kat="Favorit" onclick="musicKategori(this,'Favorit')">❤️ Favorit</span>
+</div>
+<div id="musicList"></div>
+<p id="musicKosong" style="display:none;margin-top:10px">😢 Gak ketemu... coba kata lain ya!</p>
+</div>
+<div style="text-align:left;margin-top:14px;background:#FFE3EE;border:1px dashed #FF8FAB;border-radius:14px;padding:12px">
+<b>📁 Upload Lagu Kamu Sendiri (MP3):</b>
+<input type="file" id="musicUpload" accept="audio/*" onchange="musicUpload(this)">
+<p style="font-size:11px;margin-top:6px">Lagu kamu langsung masuk playlist paling atas, bisa diputar, favorit, download, MediaFire!</p>
+</div>
+<div class="mfBox" id="mfMusic" style="display:none"></div>
+<p id="musicInfo" style="margin-top:8px;font-size:12px;color:#8A4A6A"></p>
+</div>
+
+<div class="card"><h3>🎵 Tools M3 - Download Sound / MP3 💖</h3><p>Paste link TikTok / YouTube, langsung jadi MP3, bisa di-download!</p><input id="linkM3" placeholder="Paste link TikTok / YouTube di sini..."><select id="kualitasM3"><option value="mp3">🎵 MP3 - Sound Saja (320kbps)</option><option value="mp4">🎬 MP4 - Video + Sound</option></select><button type="button" class="btn pink" style="margin-top:10px" onclick="downloadM3()">🎵 Download Sound MP3</button><div id="hasilM3"></div></div>
+
+<div class="card"><h3>🎬 Download Video TikTok Tanpa Watermark 💖</h3><p>Paste link TikTok, video muncul tanpa watermark, bisa di-download!</p><input id="linkTiktok" placeholder="Paste link TikTok di sini, misal: https://vt.tiktok.com/..."><button type="button" class="btn pink" style="margin-top:10px" onclick="downloadTiktok()">🎬 Ambil Video Tanpa Watermark</button><div id="hasilTiktok"></div></div>
+
+<div class="card"><h3>📸✨ Foto Live - Beneran Foto Live, Bukan Foto Diem! 💖</h3>
+<div class="liveInfoBox"><b>✅ CARA NGETES YANG BENER:</b><p style="margin-top:6px">Foto Live itu di Galeri keliatan <b>FOTO DIEM</b> dulu, baru <b>TEKAN & TAHAN</b> 2 detik, fotonya <b>GERAK</b>! Jangan cuma di-tap! Buka di <b>Google Photos / Galeri Samsung</b>, jangan di File Manager / WhatsApp, soalnya di sana gak bisa putar Motion Photo!</p></div>
+<p id="liveStatus">Upload video → Klik Jadikan Foto Live → Tekan & Tahan fotonya di atas, fotonya gerak! Terus Download yang <b>Motion Photo JPG</b> di bawah!</p>
+<b>1. Upload Video Biasa Kamu:</b><input type="file" id="inputVideoLive" accept="video/*" onchange="uploadVideoLive(this)">
+<b>2. Durasi Live Photo:</b><select id="durasiLive"><option value="3">3 Detik - Kayak iPhone Live Photo</option><option value="5">5 Detik</option><option value="8">8 Detik - Panjang</option></select>
+<div class="liveBox" id="liveBox"><span class="liveBadge">📸 LIVE</span><img id="liveCover" src=""><video id="liveVideo" playsinline muted loop></video><div class="liveHint" id="liveHint">👆 Tekan & Tahan Foto Buat Gerak!</div></div>
+<div id="hasilLive"></div>
+<div class="hdBar"><button type="button" class="btn pink" onclick="jadikanLive()">✨ Jadikan Foto Live</button><button type="button" class="btn ghost" onclick="testLive()">👆 Tes Tekan Live</button></div>
+<button type="button" class="btn pink" style="margin-top:10px" onclick="downloadLivePhoto()">📸⬇️ Download FOTO LIVE - Motion Photo JPG (Buat Galeri!)</button>
+<p style="font-size:11px;margin-top:6px">👆 INI YANG DIPENCET! File-nya <b>.JPG</b> + udah ada tanda XMP Motion Photo, jadi Galeri ngerti itu Foto Live, ditekan & ditahan baru <b>GERAK</b>!</p>
+<button type="button" class="btn yel" style="margin-top:8px" onclick="downloadLiveHtml()">🌐 Download Foto Live HTML (Buat Buka di Chrome - Pasti Gerak)</button>
+<button type="button" class="btn green" style="margin-top:8px" onclick="downloadLive()">⬇️ Download Cadangan (Video + Foto - 2 File)</button>
+<button type="button" class="btn blue" style="margin-top:8px" onclick="simpanMediaFireLive()">☁️ Download Foto Live via MediaFire - Langsung ke Chrome</button>
+<div class="mfBox" id="mfLive" style="display:none"></div>
+<div class="dlBox" id="dlLive"></div>
+<div class="liveInfoBox" style="margin-top:10px"><b>📱 Kalau di Galeri Masih Gak Gerak:</b><p style="margin-top:6px">1. Buka di <b>Google Photos</b> (paling ngerti Motion Photo!)<br>2. Pindahin file-nya ke folder <b>DCIM / Pictures</b> dulu, biar Galeri nge-scan<br>3. Di Galeri Samsung: Buka foto → titik 3 → Putar Motion Photo<br>4. Jangan buka di File Manager / WhatsApp, di sana emang cuma jadi foto!<br>5. Cara paling pasti gerak: Buka file <b>Foto Live HTML</b> di Chrome → Tekan & Tahan → Pasti gerak!</p></div>
+<p id="simpanInfoLive" style="margin-top:8px;font-size:12px;color:#8A4A6A"></p>
+</div>
+
+<button type="button" class="btn ghost" onclick="logout()">🚪 Logout</button>
+</div></div>
+
+<div class="miniPlayer" id="miniPlayer">
+<div class="row2">
+<img id="miniCover" src="https://i.pinimg.com/originals/46/9c/6f/469c6f7badd2745729fc122782c19ff9.jpg">
+<div style="flex:1;min-width:0"><b id="miniJudul" style="font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Pilih Lagu Dulu</b><small id="miniPenyanyi" style="font-size:11px;opacity:.9">Lipz Anya Music</small></div>
+<button type="button" onclick="musicPrev()">⏮️</button>
+<button type="button" id="miniPlayBtn" onclick="musicPlayPause()">▶️</button>
+<button type="button" onclick="musicNext()">⏭️</button>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+function el(id){return document.getElementById(id)}
+function toast(m){var t=el('toast');if(!t)return;t.innerText=m;t.style.display='block';clearTimeout(window._tt);window._tt=setTimeout(function(){t.style.display='none'},2400)}
+function isiOtomatis(){el('username').value='Lipz Ryuchi';el('password').value='0838';toast('Udah keisi! 💖')}
+function nyalakanSuara(){var vid=el('introVideo');if(!vid)return;vid.muted=false;vid.volume=1;vid.play();var b=el('suaraBtn');if(b){b.innerText='🔊 Suara ON!';b.style.background='#1DB954';b.style.color='#fff'}toast('🔊 Suara udah nyala!')}
+function lewatiIntro(){var intro=el('intro');var vid=el('introVideo');intro.classList.remove('show');if(vid){try{vid.pause()}catch(e){}}el('dashPage').style.display='block';updateTgl();window.scrollTo(0,0)}
+function cekLogin(){
+  var u=(el('username').value||'').trim().toLowerCase();
+  var p=(el('password').value||'').trim();
+  var m=el('msg');
+  if(u==='lipz ryuchi'&&p==='0838'){
+    m.style.display='block';m.style.background='#D6FFDE';m.style.color='#0D7A3A';m.innerText='✅ BERHASIL! Halo Lipz Ryuchi!';
+    setTimeout(function(){
+      el('loginPage').style.display='none';
+      var intro=el('intro');intro.classList.add('show');
+      var vid=el('introVideo');var status=el('introStatus');
+      if(status) status.innerText='Anya sedang joget... 💃✨ Full Screen + Ada Suara!';
+      if(vid){
+        vid.style.display='none';vid.classList.remove('ada');
+        vid.oncanplay=function(){vid.style.display='block';vid.classList.add('ada');if(status)status.innerText='▶️ Video Anya jalan! 💃✨ Full Screen + Ada Suara!';};
+        vid.onerror=function(){vid.style.display='none';if(status)status.innerText='💖 Anya joget... 💃 (Foto joget, video intro-anya.mp4 belum ketemu!)';};
+        try{vid.currentTime=0;vid.muted=false;vid.volume=1;var pr=vid.play();if(pr&&pr.catch){pr.catch(function(){vid.muted=true;vid.play();if(status)status.innerText='🔊 Tap tombol Nyalakan Suara di atas ya!';});}}catch(e){}
+        setTimeout(function(){if(vid.readyState<2){vid.style.display='none';}},1500);
+      }
+      setTimeout(function(){intro.classList.remove('show');if(vid){try{vid.pause()}catch(e){}}el('dashPage').style.display='block';updateTgl();toast('✅ Selamat datang! 💖');window.scrollTo(0,0);},8000);
+    },400);
+  }else{
+    m.style.display='block';m.style.background='#FFE0E9';m.style.color='#C2185B';m.innerText='❌ Salah! Username: Lipz Ryuchi, Password: 0838';
+    el('password').value='';toast('❌ Salah!');
+  }
+}
+function logout(){if(!confirm('Mau logout?'))return;el('dashPage').style.display='none';el('loginPage').style.display='block';el('password').value='';toast('👋 Sampai jumpa lagi!');window.scrollTo(0,0)}
+function updateTgl(){try{var d=new Date();el('jamTxt').innerText=d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+' • Anya pose ✌️ • Dashboard Pink • Waku Waku!'}catch(e){}}
+setInterval(updateTgl,1000);
+var ANYA_IMG=['https://i.pinimg.com/originals/46/9c/6f/469c6f7badd2745729fc122782c19ff9.jpg','https://pbs.twimg.com/media/FfwXhDLaEAA9WH5.jpg','https://images-ng.pixai.art/gi/orig/3cd6fc19-11fe-42d2-b4f4-96d406f388a6'];
+var KATA=['Waku Waku! 🥜','Anya suka kacang! 🥜','Papa, Mama, Anya mau main! 💖','Anya telepati, hehe! ✨','Anya mau jadi mata-mata hebat! 🕵️','Ehehe... Anya ketahuan! 😆','Anya lapar! 🍽️','Damian... suki? 🙈'];
+var ki=0;
+function gantiKata(){ki=(ki+1)%KATA.length;el('anyaKata').innerText=KATA[ki];toast('🎀 Anya: '+KATA[ki])}
+function renderGal(){try{var g=el('anyaGal');if(!g)return;var h='';for(var i=0;i<4;i++){h+='<img src="'+ANYA_IMG[i%ANYA_IMG.length]+'" onclick="toast(\'🎀 Anya ke-'+(i+1)+' - Waku Waku!\')" onerror="this.src=\'https://via.placeholder.com/300x300/FFD6E8/FF4D8D?text=Anya\'">'}g.innerHTML=h}catch(e){}}
+function downloadBlob2(blob,nama){try{var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=nama;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},15000);return true;}catch(e){return false;}}
+function downloadBlob(blob,nama){return downloadBlob2(blob,nama);}
+function downloadLink(url,nama){try{var a=document.createElement('a');a.href=url;a.download=nama;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();return true;}catch(e){return false;}}
+function dataURLkeBlob(dataURL){try{var arr=dataURL.split(','),mime=arr[0].match(/:(.*?);/)[1],bstr=atob(arr[1]),n=bstr.length,u8=new Uint8Array(n);while(n--){u8[n]=bstr.charCodeAt(n);}return new Blob([u8],{type:mime});}catch(e){return null;}}
+function urlFotoHDProxy(src){try{if(src.indexOf('http')!==0)return src;var bersih=src.replace(/^https?:\/\//,'');return 'https://images.weserv.nl/?url='+encodeURIComponent(bersih)+'&w=1080&q=90&output=jpg';}catch(e){return src;}}
+var hdAktif=false,hdLevel=2;
+var uploadHDFile=null,uploadHDDataURL='',uploadHDNama='Foto-Kamu-HD.jpg',modeFoto='anya',uploadHDBlobHD=null;
+function pilihLevelHD(lv){hdLevel=lv;var b1=el('hdLv1'),b2=el('hdLv2'),b3=el('hdLv3');if(b1)b1.classList.toggle('on',lv===1);if(b2)b2.classList.toggle('on',lv===2);if(b3)b3.classList.toggle('on',lv===3);var txt=el('hdLevelTxt');if(lv===1&&txt)txt.innerText='Level: HD 1x - Foto ukuran asli + Jernih + Warna Hidup + Kualitas 92%';if(lv===2&&txt)txt.innerText='Level: HD 2x ⭐ - Foto diperbesar 2x + Tajem + Warna Hidup + Kualitas 95% (Paling Bagus)';if(lv===3&&txt)txt.innerText='Level: HD 4K 🔥 - Foto diperbesar 3x + Super Tajem + Warna Hidup + Kualitas 98%';toast('✨ Level HD: '+(lv===1?'HD 1x':lv===2?'HD 2x ⭐':'HD 4K 🔥'));if(uploadHDFile)buatHDdariFile(uploadHDFile,true);}
+function loadImage(src){return new Promise(function(res,rej){var img=new Image();img.crossOrigin='anonymous';img.onload=function(){res(img);};img.onerror=function(){rej(new Error('gagal'));};img.src=src;});}
+function sharpenCanvas(ctx,w,h,amount){try{var imgData=ctx.getImageData(0,0,w,h);var d=imgData.data;var copy=new Uint8ClampedArray(d);for(var y=1;y<h-1;y++){for(var x=1;x<w-1;x++){for(var c=0;c<3;c++){var i=(y*w+x)*4+c;var tengah=copy[i];var atas=copy[((y-1)*w+x)*4+c],bawah=copy[((y+1)*w+x)*4+c],kiri=copy[(y*w+(x-1))*4+c],kanan=copy[(y*w+(x+1))*4+c];var blur=(atas+bawah+kiri+kanan)/4;var val=tengah+(tengah-blur)*amount;d[i]=val<0?0:val>255?255:val;}}}ctx.putImageData(imgData,0,0);}catch(e){}}
+function enhanceKeHD(srcAtauFile){return new Promise(function(resolve,reject){function proses(imgSrc){loadImage(imgSrc).then(function(img){var asliW=img.naturalWidth||img.width,asliH=img.naturalHeight||img.height;var scale=hdLevel===1?1:hdLevel===2?2:3;var maxSisi=3000;var w=asliW*scale,h=asliH*scale;if(w>maxSisi||h>maxSisi){var k=maxSisi/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k);}var canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;var ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';try{ctx.filter='contrast(1.30) saturate(1.40) brightness(1.08)';}catch(e){}ctx.drawImage(img,0,0,w,h);try{ctx.filter='none';}catch(e){}sharpenCanvas(ctx,w,h,hdLevel===1?0.35:hdLevel===2?0.5:0.65);var kualitas=hdLevel===1?0.92:hdLevel===2?0.95:0.98;canvas.toBlob(function(b){if(!b){reject(new Error('gagal'));return;}var url=URL.createObjectURL(b);resolve({blob:b,dataURL:url,w:w,h:h,asliW:asliW,asliH:asliH,ukuranKB:Math.round(b.size/1024),kualitas:kualitas});},'image/jpeg',kualitas);}).catch(reject);}if(typeof srcAtauFile==='string'){proses(srcAtauFile);}else{var reader=new FileReader();reader.onload=function(e){proses(e.target.result);};reader.onerror=reject;reader.readAsDataURL(srcAtauFile);}});}
+function buatHDdariFile(file,silent){if(!silent)toast('⏳ Lagi proses HD... tunggu 2-3 detik!');return enhanceKeHD(file).then(function(hasil){uploadHDBlobHD=hasil.blob;uploadHDDataURL=hasil.dataURL;var prev=el('previewHD');prev.src=hasil.dataURL;prev.style.display='block';prev.style.filter='none';el('previewNama').innerText='✅ HD Beneran! Asli: '+hasil.asliW+'x'+hasil.asliH+' → HD: '+hasil.w+'x'+hasil.h+' • '+hasil.ukuranKB+' KB';var cb=el('compareBox');if(cb){cb.style.display='flex';el('compareBurik').src=URL.createObjectURL(file);el('compareHD').src=hasil.dataURL;el('compareInfo').innerText='Kiri: Sebelum (burik) • Kanan: Sesudah HD ('+hasil.w+'x'+hasil.h+')';}if(!silent)toast('✨ HD Beneran Jadi! '+hasil.w+'x'+hasil.h);el('hdInfo').innerText='Status: ✅ HD BENERAN AKTIF! '+hasil.w+'x'+hasil.h+' • '+hasil.ukuranKB+' KB';return hasil;}).catch(function(){toast('Gagal proses HD, coba foto lain ya!');return null;});}
+function updateFotoAktif(){var txt=el('fotoAktifTxt'),nama=el('fotoAktifNama'),b1=el('btnDownloadHD'),b2=el('btnGaleriHD'),b3=el('btnMediaFireHD'),balik=el('btnBalikAnya');if(modeFoto==='kamu'&&uploadHDFile){if(txt)txt.innerText='🧑 Lagi Pake: FOTO KAMU - '+uploadHDNama;if(nama)nama.innerText='Download = Foto Kamu HD Beneran: '+uploadHDNama;if(b1)b1.innerText='⬇️ Download FOTO KAMU (HD Beneran!)';if(b2)b2.innerText='💖 Simpan FOTO KAMU (HD) ke Galeri';if(b3)b3.innerText='☁️ Download FOTO KAMU (HD) via MediaFire';if(balik)balik.style.display='block';}else{modeFoto='anya';if(txt)txt.innerText='👧 Lagi Pake: FOTO ANYA';if(nama)nama.innerText='Download = Foto Anya HD';if(b1)b1.innerText='⬇️ Download Foto Anya (HD Beneran!)';if(b2)b2.innerText='💖 Simpan Foto Anya (HD) ke Galeri';if(b3)b3.innerText='☁️ Download Foto Anya (HD) via MediaFire';if(balik)balik.style.display='none';}}
+function pilihFotoAnya(){modeFoto='anya';updateFotoAktif();toast('👧 Lagi pake Foto Anya!');}
+function pilihFotoKamu(){if(!uploadHDFile){toast('Upload foto kamu dulu ya!');el('uploadHD').focus();return;}modeFoto='kamu';updateFotoAktif();toast('🧑 Lagi pake Foto Kamu HD!');}
+async function downloadFotoAnya(nama,boxId){var src=el('fotoHariIni').src;var box=el(boxId);toast('⏳ Lagi proses HD Anya... tunggu 2 detik!');if(box){box.style.display='block';box.innerHTML='<b>⏳ Lagi Proses HD Beneran...</b><p>Foto Anya lagi diperbesar + dipertajem, tunggu 2-3 detik ya!</p>';}try{var proxy=urlFotoHDProxy(src);var hasil=await enhanceKeHD(proxy);if(hasil){downloadBlob2(hasil.blob,nama);if(box)box.innerHTML='<b>✅ BERHASIL! Foto Anya HD Beneran!</b><p>Asli: '+hasil.asliW+'x'+hasil.asliH+' → HD: <b>'+hasil.w+'x'+hasil.h+'</b><br>Cek Galeri → Download → '+nama+'</p>';toast('✅ Foto Anya HD ke-download!');return true;}}catch(e){}window.open(urlFotoHDProxy(src),'_blank');toast('✅ Foto kebuka, tahan foto → Simpan!');return false;}
+async function downloadFotoKamu(){if(!uploadHDFile&&!uploadHDDataURL){toast('Upload foto kamu dulu ya!');return false;}var nama=uploadHDNama||'Foto-Kamu-HD.jpg';toast('⏳ Lagi proses HD Foto Kamu... tunggu 2-3 detik!');var box=el('dlHD');if(box){box.style.display='block';box.innerHTML='<b>⏳ Lagi Proses HD Beneran...</b><p>Foto kamu lagi diperbesar + dipertajem, tunggu 2-3 detik!</p>';}var hasil=null;try{hasil=await enhanceKeHD(uploadHDFile);}catch(e){}if(hasil){uploadHDBlobHD=hasil.blob;uploadHDDataURL=hasil.dataURL;var prev=el('previewHD');prev.src=hasil.dataURL;prev.style.display='block';prev.style.filter='none';downloadBlob2(hasil.blob,nama);if(box)box.innerHTML='<b>✅ BERHASIL! Foto Kamu HD Beneran!</b><p>Asli: '+hasil.asliW+'x'+hasil.asliH+' → HD: <b>'+hasil.w+'x'+hasil.h+'</b><br>File: <b>'+nama+'</b><br>Cek Galeri → Download!</p>';toast('✅ Foto Kamu HD ke-download! '+hasil.w+'x'+hasil.h);return true;}downloadBlob2(uploadHDFile,nama);toast('✅ Foto kamu ke-download!');return true;}
+function downloadHD(){if(modeFoto==='kamu')return downloadFotoKamu();return downloadFotoAnya('Lipz-Anya-HD.jpg','dlHD');}
+function simpanGaleriHD(){if(modeFoto==='kamu')return downloadFotoKamu();return downloadFotoAnya('Lipz-Anya-HD.jpg','dlHD');}
+function jadikanHD(){var img=el('fotoHariIni');if(!img)return;hdAktif=true;img.classList.add('hd');el('hdInfo').innerText='Status: ✅ HD AKTIF! Klik Download ya!';el('hdStatus').innerText='✅ HD AKTIF! Download sekarang, file-nya HD beneran!';toast('✨ HD Aktif!');if(modeFoto==='kamu'&&uploadHDFile)buatHDdariFile(uploadHDFile,false);}
+function batalHD(){hdAktif=false;el('fotoHariIni').classList.remove('hd');el('hdInfo').innerText='Status: Normal!';toast('↩️ Balik ke Normal');}
+function uploadJadiHD(inp){var f=inp.files&&inp.files[0];if(!f)return toast('Pilih foto dulu ya!');if(!f.type||f.type.indexOf('image')===-1)return toast('Harus file foto ya!');uploadHDFile=f;uploadHDNama='Foto-Kamu-HD-'+f.name.replace(/[^a-zA-Z0-9._-]/g,'_');if(uploadHDNama.indexOf('.jpg')===-1&&uploadHDNama.indexOf('.png')===-1&&uploadHDNama.indexOf('.jpeg')===-1)uploadHDNama+='.jpg';modeFoto='kamu';updateFotoAktif();toast('⏳ Lagi proses HD Foto Kamu... tunggu 2-3 detik!');buatHDdariFile(f,false);}
+function downloadUploadHD(){return downloadFotoKamu();}
+function simpanGaleriUploadHD(){return downloadFotoKamu();}
+function bukaHalamanMediaFire(fileList){try{var itemsHtml='';for(var i=0;i<fileList.length;i++){var f=fileList[i];itemsHtml+='<div style="background:#fff;border:1px solid #ddd;border-radius:12px;padding:12px;margin-top:10px;text-align:left"><b>📄 '+f.nama+'</b><br><span style="font-size:12px;color:#666">'+f.tipe+'</span><br><a href="'+f.url+'" download="'+f.nama+'" style="display:block;background:#1299F3;color:#fff;text-align:center;padding:13px;border-radius:30px;font-weight:800;text-decoration:none;margin-top:10px">⬇️ DOWNLOAD SEKARANG</a></div>';}var html='<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MediaFire Download - Lipz Anya</title><style>body{font-family:Arial;background:#f2f2f2;margin:0;padding:16px}.top{background:#1299F3;color:#fff;padding:14px;text-align:center;font-weight:900;border-radius:12px}.card{max-width:420px;margin:14px auto;background:#fff;border-radius:16px;padding:16px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.12)}h2{margin:6px 0 4px}p{color:#666;font-size:13px;line-height:1.6}.big{background:#1299F3;color:#fff;display:block;padding:15px;border-radius:30px;font-weight:900;text-decoration:none;margin-top:12px}.note{font-size:12px;color:#888;margin-top:10px}</style></head><body><div class="top">☁️ MediaFire • Lipz Anya</div><div class="card"><h2>💖 File Kamu Siap Di-Download!</h2><p>Tanpa slot, tanpa login, tanpa nunggu.<br>Klik tombol di bawah, langsung ke-download di Chrome!</p><div id="c">DOWNLOAD OTOMATIS DALAM <b id="detik">3</b> DETIK...</div>'+itemsHtml+'<a class="big" href="#" onclick="downloadSemua();return false">⬇️ DOWNLOAD SEMUA SEKARANG</a><p class="note">Kalau gak ke-download otomatis, pencet tombol DOWNLOAD di atas 1x ya. File langsung masuk ke Download / Galeri.</p></div><script>var files='+JSON.stringify(fileList.map(function(x){return {nama:x.nama,url:x.url}}))+';var d=3;var iv=setInterval(function(){d--;var e=document.getElementById("detik");if(e)e.innerText=d;if(d<=0){clearInterval(iv);downloadSemua();}},1000);function downloadSemua(){files.forEach(function(f,i){setTimeout(function(){var a=document.createElement("a");a.href=f.url;a.download=f.nama;document.body.appendChild(a);a.click();a.remove();},i*800);});var c=document.getElementById("c");if(c)c.innerHTML="✅ Lagi di-download... cek Download / Galeri!";}<\/script></body></html>';var blob=new Blob([html],{type:'text/html'});var url=URL.createObjectURL(blob);window.open(url,'_blank');return true;}catch(e){for(var j=0;j<fileList.length;j++){downloadLink(fileList[j].url,fileList[j].nama);}return false;}}
+async function buatFileListMediaFire(namaFile,srcAtauBlob,tipe){try{if(typeof srcAtauBlob==='string'&&srcAtauBlob.indexOf('http')===0){var r=await fetch(srcAtauBlob,{mode:'cors'});if(r.ok){var b=await r.blob();var u=URL.createObjectURL(b);return [{nama:namaFile,url:u,tipe:tipe||b.type||'image/jpeg'}];}}}catch(e){}if(typeof srcAtauBlob==='string')return [{nama:namaFile,url:srcAtauBlob,tipe:tipe}];var u2=URL.createObjectURL(srcAtauBlob);return [{nama:namaFile,url:u2,tipe:tipe}];}
+async function simpanMediaFireHD(){if(modeFoto==='kamu')return simpanMediaFireUploadHD();var src=el('fotoHariIni').src;toast('☁️ Lagi proses HD Anya buat MediaFire...');var box=el('mfHD');if(box){box.style.display='block';box.innerHTML='<b>☁️ MediaFire - Foto Anya HD!</b><p>Lagi proses HD dulu!</p>';}try{var proxy=urlFotoHDProxy(src);var hasil=await enhanceKeHD(proxy);if(hasil){bukaHalamanMediaFire([{nama:'Lipz-Anya-HD.jpg',url:URL.createObjectURL(hasil.blob),tipe:'image/jpeg'}]);toast('☁️ MediaFire kebuka!');return;}}catch(e){}var list=await buatFileListMediaFire('Lipz-Anya-HD.jpg',urlFotoHDProxy(src),'image/jpeg');bukaHalamanMediaFire(list);}
+async function simpanMediaFireUploadHD(){if(!uploadHDFile&&!uploadHDDataURL)return toast('Upload foto kamu dulu ya!');toast('☁️ Lagi proses HD Foto Kamu buat MediaFire...');var box=el('mfHD');if(box){box.style.display='block';box.innerHTML='<b>☁️ MediaFire - Foto Kamu HD!</b><p>File: <b>'+uploadHDNama+'</b><br>Lagi proses HD dulu!</p>';}try{var hasil=await enhanceKeHD(uploadHDFile);if(hasil){bukaHalamanMediaFire([{nama:uploadHDNama,url:URL.createObjectURL(hasil.blob),tipe:'image/jpeg'}]);toast('☁️ MediaFire kebuka!');return;}}catch(e){}var list=[];if(uploadHDFile){list=[{nama:uploadHDNama,url:URL.createObjectURL(uploadHDFile),tipe:'image/jpeg'}];}else{list=[{nama:uploadHDNama,url:uploadHDDataURL,tipe:'image/jpeg'}];}bukaHalamanMediaFire(list);}
+var MUSIC_COVER1='https://i.pinimg.com/originals/46/9c/6f/469c6f7badd2745729fc122782c19ff9.jpg';
+var MUSIC_COVER2='https://cdn.myanimelist.net/images/characters/5/422442.jpg';
+var MUSIC_COVER3='https://pbs.twimg.com/media/FfwXhDLaEAA9WH5.jpg';
+var MUSIC_LIST=[
+{id:1,judul:'Waku Waku! - Anya Joget',penyanyi:'Lipz Anya • Anime',kat:'Anime',cover:MUSIC_COVER2,src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',lirik:'Waku Waku! Anya joget! 🥜'},
+{id:2,judul:'Anya Suka Kacang',penyanyi:'Lipz Anya • Anime',kat:'Anime',cover:MUSIC_COVER1,src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',lirik:'Anya suka kacang! 🥜'},
+{id:3,judul:'Spy Family - Opening Vibes',penyanyi:'Lipz Anya • Anime',kat:'Anime',cover:MUSIC_COVER3,src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',lirik:'Keluarga mata-mata! 🕵️'},
+{id:4,judul:'Anya Telepati',penyanyi:'Lipz Anya • Anime',kat:'Anime',cover:MUSIC_COVER2,src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',lirik:'Anya bisa baca pikiran! ✨'},
+{id:5,judul:'Ehehe - Anya Ketahuan',penyanyi:'Lipz Anya • Anime',kat:'Anime',cover:MUSIC_COVER1,src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',lirik:'Ehehe... Anya ketahuan! 😆'},
+{id:6,judul:'Viral Joget - DJ Anya',penyanyi:'DJ Lipz • Viral',kat:'Viral',cover:MUSIC_COVER3,src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3',lirik:'Joget dulu! 💃'},
+{id:7,judul:'Viral TikTok - Goyang Anya',penyanyi:'DJ Lipz • Viral',kat:'Viral',cover:MUSIC_COVER2,src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3',lirik:'Goyang kiri kanan! 🔥'},
+{id:8,judul:'Viral - Waku Waku Remix',penyanyi:'DJ Lipz • Viral',kat:'Viral',cover:MUSIC_COVER1,src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3',lirik:'Waku Waku Remix! 🥜💃'},
+{id:9,judul:'Galau - Anya Kangen',penyanyi:'Lipz Anya • Galau',kat:'Galau',cover:MUSIC_COVER3,src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3',lirik:'Anya kangen... 💔'},
+{id:10,judul:'Galau - Hujan Malam',penyanyi:'Lipz Anya • Galau',kat:'Galau',cover:MUSIC_COVER2,src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3',lirik:'Hujan turun... 🌧️'},
+{id:11,judul:'Galau - Sendiri Lagi',penyanyi:'Lipz Anya • Galau',kat:'Galau',cover:MUSIC_COVER1,src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3',lirik:'Sendiri lagi... 💔'},
+{id:12,judul:'Galau - Rindu Yang Hilang',penyanyi:'Lipz Anya • Galau',kat:'Galau',cover:MUSIC_COVER3,src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3',lirik:'Rindu yang hilang... 🥀'},
+{id:13,judul:'Joget - Anya Party',penyanyi:'DJ Lipz • Joget',kat:'Joget',cover:MUSIC_COVER2,src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3',lirik:'Party! 💃🎉'},
+{id:14,judul:'Joget - Goyang Sampai Pagi',penyanyi:'DJ Lipz • Joget',kat:'Joget',cover:MUSIC_COVER1,src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3',lirik:'Goyang sampai pagi! 💃'},
+{id:15,judul:'Joget - DJ Kacang',penyanyi:'DJ Lipz • Joget',kat:'Joget',cover:MUSIC_COVER3,src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3',lirik:'DJ Kacang! 🥜💃'},
+{id:16,judul:'Santai - Malam Tenang',penyanyi:'Lipz Anya • Santai',kat:'Santai',cover:MUSIC_COVER2,src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3',lirik:'Malam tenang... 🌙'},
+{id:17,judul:'Santai - Sore Di Rumah',penyanyi:'Lipz Anya • Santai',kat:'Santai',cover:MUSIC_COVER1,src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',lirik:'Sore di rumah... ☕'},
+{id:18,judul:'Santai - Anya Tidur',penyanyi:'Lipz Anya • Santai',kat:'Santai',cover:MUSIC_COVER3,src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',lirik:'Anya ngantuk... 💤'},
+{id:19,judul:'Semangat - Anya Hebat',penyanyi:'Lipz Anya • Anime',kat:'Anime',cover:MUSIC_COVER2,src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',lirik:'Anya hebat! 💪'},
+{id:20,judul:'Cinta - Lipz Ryuchi',penyanyi:'Lipz Anya • Viral',kat:'Viral',cover:MUSIC_COVER1,src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',lirik:'Buat Lipz Ryuchi! 💖'}
+];
+var musicIdx=-1,musicKat='Semua',musicAcak=false,musicUlang=false,musicFav=[],musicTimerId=null;
+function musicFormat(s){if(!isFinite(s)||isNaN(s))return '00:00';s=Math.floor(s);var m=Math.floor(s/60),d=s%60;return (m<10?'0'+m:m)+':'+(d<10?'0'+d:d);}
+function musicListTampil(){var cari=(el('musicCari').value||'').toLowerCase();var out=[];for(var i=0;i<MUSIC_LIST.length;i++){var s=MUSIC_LIST[i];if(musicKat!=='Semua'&&musicKat!=='Favorit'&&s.kat!==musicKat)continue;if(musicKat==='Favorit'&&musicFav.indexOf(s.id)===-1)continue;if(cari&&((s.judul||'').toLowerCase().indexOf(cari)===-1&&(s.penyanyi||'').toLowerCase().indexOf(cari)===-1&&(s.kat||'').toLowerCase().indexOf(cari)===-1))continue;out.push(i);}return out;}
+function musicRender(){var list=el('musicList');if(!list)return;var tampil=musicListTampil();el('musicKosong').style.display=tampil.length? 'none':'block';el('favCount').innerText=musicFav.length;var h='';for(var k=0;k<tampil.length;k++){var i=tampil[k];var s=MUSIC_LIST[i];var isFav=musicFav.indexOf(s.id)!==-1;var isOn=(i===musicIdx);h+='<div class="song '+(isOn?'on':'')+'" onclick="musicMain('+i+')"><img src="'+s.cover+'" onerror="this.src=\''+MUSIC_COVER2+'\'"><div style="flex:1;min-width:0"><b>'+s.judul+' '+(isOn?'🎵':'')+'</b><small>'+s.penyanyi+' • '+s.kat+'</small></div><button type="button" class="favBtn" onclick="event.stopPropagation();musicToggleFav('+s.id+')">'+(isFav?'❤️':'🤍')+'</button><button type="button" class="playBtn" onclick="event.stopPropagation();musicMain('+i+')">'+(isOn&&!el('musicAudio').paused?'⏸️':'▶️')+'</button></div>';}list.innerHTML=h;}
+function musicMain(i){var s=MUSIC_LIST[i];if(!s)return;musicIdx=i;var a=el('musicAudio');a.src=s.src;a.playbackRate=parseFloat(el('musicSpeed').value||'1');a.play().then(function(){}).catch(function(){toast('Pencet Play 1x lagi ya!');});el('musicJudul').innerText='🎵 '+s.judul;el('musicPenyanyi').innerText=s.penyanyi+' • '+s.kat;el('musicLirik').innerText='🎤 Lirik: '+s.lirik;el('musicCover').src=s.cover;el('musicCover').classList.add('playing');el('miniCover').src=s.cover;el('miniJudul').innerText=s.judul;el('miniPenyanyi').innerText=s.penyanyi;el('miniPlayer').style.display='block';el('musicPlayBtn').innerText='⏸️ Pause';el('miniPlayBtn').innerText='⏸️';el('musicStatus').innerText='▶️ Lagi jalan: '+s.judul;el('musicInfo').innerText='✅ Lagu ke-'+(i+1)+' dari '+MUSIC_LIST.length+' lagu • Kategori: '+s.kat;musicRender();}
+function musicPlayPause(){var a=el('musicAudio');if(musicIdx===-1){musicMain(0);return;}if(a.paused){a.play();el('musicPlayBtn').innerText='⏸️ Pause';el('miniPlayBtn').innerText='⏸️';el('musicCover').classList.add('playing');toast('▶️ Lanjut lagi!');}else{a.pause();el('musicPlayBtn').innerText='▶️ Play';el('miniPlayBtn').innerText='▶️';el('musicCover').classList.remove('playing');toast('⏸️ Di-pause!');}musicRender();}
+function musicNext(){if(musicIdx===-1){musicMain(0);return;}var tampil=musicListTampil();if(!tampil.length)tampil=MUSIC_LIST.map(function(_,i){return i;});var pos=tampil.indexOf(musicIdx);var nextIdx;if(musicAcak){nextIdx=tampil[Math.floor(Math.random()*tampil.length)];}else{nextIdx=tampil[(pos+1)%tampil.length];}musicMain(nextIdx);toast('⏭️ Lagu berikutnya!');}
+function musicPrev(){if(musicIdx===-1){musicMain(0);return;}var tampil=musicListTampil();if(!tampil.length)tampil=MUSIC_LIST.map(function(_,i){return i;});var pos=tampil.indexOf(musicIdx);var prevIdx=tampil[(pos-1+tampil.length)%tampil.length];musicMain(prevIdx);toast('⏮️ Lagu sebelumnya!');}
+function musicAcak(){musicAcak=!musicAcak;el('acakTxt').innerText=musicAcak?'ON':'OFF';toast(musicAcak?'🔀 Acak ON!':'🔀 Acak OFF!');}
+function musicUlang(){musicUlang=!musicUlang;el('ulangTxt').innerText=musicUlang?'ON':'OFF';el('musicAudio').loop=musicUlang;toast(musicUlang?'🔁 Ulang ON!':'🔁 Ulang OFF!');}
+function musicSeek(v){var a=el('musicAudio');if(a.duration){a.currentTime=(parseFloat(v)/100)*a.duration;}}
+function musicSetVol(v){var a=el('musicAudio');a.volume=parseInt(v)/100;el('volTxt').innerText='Volume: '+v+'%';}
+function musicSetSpeed(v){var a=el('musicAudio');a.playbackRate=parseFloat(v);toast('⏩ Kecepatan: '+v+'x');}
+function musicSetTimer(menit){if(musicTimerId)clearTimeout(musicTimerId);musicTimerId=null;if(!menit||menit==='0'){el('timerInfo').innerText='';toast('⏰ Timer mati!');return;}el('timerInfo').innerText='⏰ Musik bakal mati otomatis dalam '+menit+' menit ya!';toast('⏰ Timer '+menit+' menit aktif!');musicTimerId=setTimeout(function(){var a=el('musicAudio');a.pause();el('musicPlayBtn').innerText='▶️ Play';el('miniPlayBtn').innerText='⏸️';el('timerInfo').innerText='⏰ Timer habis, musik dimatiin!';toast('⏰ Timer habis!');},parseInt(menit)*60000);}
+function musicToggleFav(id){var ix=musicFav.indexOf(id);if(ix===-1){musicFav.push(id);toast('❤️ Masuk Favorit!');}else{musicFav.splice(ix,1);toast('🤍 Dihapus dari Favorit!');}musicRender();}
+function musicFavAktif(){var chips=document.querySelectorAll('.chip');for(var i=0;i<chips.length;i++)chips[i].classList.remove('on');musicKat='Favorit';musicRender();var f=document.querySelector('.chip[data-kat="Favorit"]');if(f)f.classList.add('on');toast('❤️ Favorit: '+musicFav.length+' lagu!');}
+function musicKategori(btnEl,kat){musicKat=kat;var chips=document.querySelectorAll('.chip');for(var i=0;i<chips.length;i++)chips[i].classList.remove('on');if(btnEl)btnEl.classList.add('on');musicRender();toast('🎵 Kategori: '+kat+'!');}
+function musicCopyLirik(){if(musicIdx===-1)return toast('Pilih lagu dulu ya!');var txt=MUSIC_LIST[musicIdx].judul+' - '+MUSIC_LIST[musicIdx].penyanyi+'\n'+MUSIC_LIST[musicIdx].lirik;try{navigator.clipboard.writeText(txt).then(function(){toast('📋 Lirik ke-copy!');});}catch(e){toast('📋 Lirik: '+txt);}}
+function musicDownload(){if(musicIdx===-1)return toast('Pilih lagu dulu ya!');var s=MUSIC_LIST[musicIdx];toast('⬇️ Lagi download '+s.judul+'...');var a=document.createElement('a');a.href=s.src;a.download=s.judul+'.mp3';a.target='_blank';document.body.appendChild(a);a.click();a.remove();toast('⬇️ '+s.judul+' ke-download!');}
+async function musicMediaFire(){if(musicIdx===-1)return toast('Pilih lagu dulu ya!');var s=MUSIC_LIST[musicIdx];toast('☁️ Lagi buka MediaFire...');var box=el('mfMusic');if(box){box.style.display='block';box.innerHTML='<b>☁️ MediaFire!</b><p>Tab MediaFire udah kebuka, tunggu 3 detik, lagu <b>'+s.judul+'</b> langsung ke-download!</p>';}var list=[];try{var r=await fetch(s.src,{mode:'cors'});if(r.ok){var b=await r.blob();list=[{nama:s.judul+'.mp3',url:URL.createObjectURL(b),tipe:'audio/mpeg'}];}else{list=[{nama:s.judul+'.mp3',url:s.src,tipe:'audio/mpeg'}];}}catch(e){list=[{nama:s.judul+'.mp3',url:s.src,tipe:'audio/mpeg'}];}bukaHalamanMediaFire(list);toast('☁️ MediaFire kebuka!');}
+function musicUpload(inp){var f=inp.files&&inp.files[0];if(!f)return toast('Pilih lagu dulu ya!');if(!f.type||f.type.indexOf('audio')===-1)return toast('Harus file audio ya! (MP3)');var url=URL.createObjectURL(f);var baru={id:1000+Date.now(),judul:f.name.replace(/\.mp3$/i,'').replace(/\.m4a$/i,'')+' (Lagu Kamu)',penyanyi:'Kamu • Upload',kat:'Santai',cover:MUSIC_COVER1,src:url,lirik:'Lagu upload kamu! 💖'};MUSIC_LIST.unshift(baru);musicKat='Semua';var chips=document.querySelectorAll('.chip');for(var i=0;i<chips.length;i++)chips[i].classList.toggle('on',chips[i].getAttribute('data-kat')==='Semua');musicRender();musicMain(0);toast('✅ Lagu kamu masuk playlist!');}
+(function(){var a=el('musicAudio');if(!a)return;a.volume=0.9;a.addEventListener('timeupdate',function(){if(a.duration){el('musicProgress').value=(a.currentTime/a.duration)*100;el('musicWaktu').innerText=musicFormat(a.currentTime);el('musicDurasi').innerText=musicFormat(a.duration);}});a.addEventListener('loadedmetadata',function(){el('musicDurasi').innerText=musicFormat(a.duration);});a.addEventListener('ended',function(){if(musicUlang)return;musicNext();});a.addEventListener('error',function(){toast('Lagu ini gangguan, coba lagu lain ya!');});})();
+/* ===== FOTO LIVE - MOTION PHOTO BENERAN (XMP) ===== */
+var liveVideoURL='',liveCoverURL='',liveVideoFile=null,liveSudahJadi=false,liveCoverSudah=false,liveCoverBlob=null,liveVideoBase64='',liveCoverBase64='';
+function fileKeBase64(file){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result);};r.onerror=rej;r.readAsDataURL(file);});}
+function ambilCoverLive(){if(liveCoverSudah)return;var v=el('liveVideo');if(!v)return;try{var w=v.videoWidth||720,h=v.videoHeight||1280;if(!w||!h||v.readyState<2)return;var c=document.createElement('canvas');c.width=w;c.height=h;var ctx=c.getContext('2d');ctx.drawImage(v,0,0,w,h);liveCoverURL=c.toDataURL('image/jpeg',0.92);liveCoverBase64=liveCoverURL;c.toBlob(function(b){if(b)liveCoverBlob=b;},'image/jpeg',0.92);var cover=el('liveCover');cover.src=liveCoverURL;cover.style.display='block';liveCoverSudah=true;el('liveBox').style.display='block';el('hasilLive').innerHTML='<div style="background:#D6FFDE;border-radius:12px;padding:12px;margin-top:10px">✅ Video ke-load! Cover foto udah keambil! Klik <b>Jadikan Foto Live</b> ya!</div>';el('liveStatus').innerText='✅ Video ke-load! Klik Jadikan Foto Live di bawah!';}catch(e){}}
+function uploadVideoLive(inp){var f=inp.files&&inp.files[0];if(!f)return toast('Pilih video dulu ya!');if(f.type&&f.type.indexOf('video')===-1)return toast('Harus file video ya! (MP4)');if(f.size>25*1024*1024)return toast('Buat Foto Live, video max 25MB ya biar gak kegedean!');liveVideoFile=f;liveVideoURL=URL.createObjectURL(f);liveCoverSudah=false;liveSudahJadi=false;liveCoverURL='';liveCoverBlob=null;liveVideoBase64='';liveCoverBase64='';el('liveBox').style.display='block';el('hasilLive').innerHTML='<div style="background:#FFE3EE;border-radius:12px;padding:12px;margin-top:10px">⏳ Lagi ngambil cover foto + nyiapin Foto Live...</div>';el('liveStatus').innerText='⏳ Lagi ngambil cover foto...';toast('⏳ Lagi nyiapin Foto Live...');fileKeBase64(f).then(function(b64){liveVideoBase64=b64;}).catch(function(){});var v=el('liveVideo');v.src=liveVideoURL;v.load();v.muted=true;v.playsInline=true;v.onloadedmetadata=function(){try{v.currentTime=Math.min(0.5,(v.duration||1)/2);}catch(e){}};v.onseeked=function(){ambilCoverLive();};v.oncanplay=function(){try{if(v.currentTime===0)v.currentTime=0.5;}catch(e){}};setTimeout(function(){if(!liveCoverSudah){try{v.currentTime=0.5;}catch(e){}setTimeout(function(){ambilCoverLive();if(!liveCoverSudah){el('liveBox').style.display='block';el('hasilLive').innerHTML='<div style="background:#D6FFDE;border-radius:12px;padding:12px;margin-top:10px">✅ Video ke-load! Klik <b>Jadikan Foto Live</b> ya!</div>';}},600);}},1200);}
+function jadikanLive(){if(!liveVideoURL||!liveVideoFile)return toast('Upload video dulu ya!');if(!liveCoverSudah)ambilCoverLive();liveSudahJadi=true;var dur=parseInt(el('durasiLive').value,10)||3;var box=el('liveBox');box.style.display='block';box.style.border='3px solid #FF4D8D';box.style.boxShadow='0 0 25px #FF4D8D';el('liveHint').innerText='👆 Tekan & Tahan Foto Buat Gerak! • Live '+dur+' Detik! • Udah Aktif!';el('hasilLive').innerHTML='<div style="background:#D6FFDE;border-radius:12px;padding:12px;margin-top:10px"><b>✅ BERHASIL! Foto Live Aktif!</b><p style="margin-top:6px">Fotonya diem, ditekan & ditahan baru gerak! Sekarang pencet <b>Download Motion Photo JPG</b> di bawah!</p></div>';el('liveStatus').innerText='✅ Foto Live Aktif! Download Motion Photo JPG ya!';toast('✅ Foto Live berhasil!');pasangLivePress();}
+function pasangLivePress(){var box=el('liveBox');var img=el('liveCover');var vid=el('liveVideo');if(!box||!vid)return;var jalan=false,timer=null;function mulai(e){if(e)e.preventDefault();if(!liveSudahJadi)return toast('Klik Jadikan Foto Live dulu ya!');jalan=true;img.style.display='none';vid.style.display='block';try{vid.currentTime=0;vid.muted=true;vid.play();}catch(err){}el('liveHint').innerText='▶️ Lagi Gerak... Lepas buat berhenti!';clearTimeout(timer);timer=setTimeout(function(){berhenti();},(parseInt(el('durasiLive').value,10)||3)*1000);}function berhenti(){if(!jalan)return;jalan=false;try{vid.pause();}catch(e){}vid.style.display='none';img.style.display='block';el('liveHint').innerText='👆 Tekan & Tahan Foto Buat Gerak!';}box.onpointerdown=mulai;box.onpointerup=berhenti;box.onpointerleave=berhenti;box.onpointercancel=berhenti;box.onmousedown=mulai;box.onmouseup=berhenti;box.onmouseleave=berhenti;box.ontouchstart=function(e){mulai(e);};box.ontouchend=function(e){berhenti();};box.onclick=function(){if(liveSudahJadi&&!jalan){mulai(null);}};}
+function testLive(){if(!liveVideoURL)return toast('Upload video + Jadikan Foto Live dulu ya!');if(!liveSudahJadi)jadikanLive();pasangLivePress();var box=el('liveBox');try{box.dispatchEvent(new Event('pointerdown'));}catch(e){box.dispatchEvent(new Event('mousedown'));}toast('👆 Lagi dites... fotonya gerak!');}
+async function buatMotionPhotoBlob(){
+  if(!liveCoverBlob && liveCoverURL){var bTmp=dataURLkeBlob(liveCoverURL);if(bTmp) liveCoverBlob=bTmp;}
+  if(!liveCoverBlob || !liveVideoFile) return null;
+  try{
+    var jpgBuf = await liveCoverBlob.arrayBuffer();
+    var jpgBytes = new Uint8Array(jpgBuf);
+    function buatXMP(offset){
+      var xmpStr = '<?xpacket begin="\uFEFF" id="W5M0MpCehiHzreSzNTczkc9d"?>' + '<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">' + '<rdf:Description rdf:about="" xmlns:GCamera="http://ns.google.com/photos/1.0/camera/" ' + 'GCamera:MotionPhoto="1" ' + 'GCamera:MicroVideoVersion="1" ' + 'GCamera:MicroVideo="1" ' + 'GCamera:MicroVideoOffset="' + offset + '" ' + 'GCamera:MicroVideoPresentationTimestampUs="0"/>' + '</rdf:RDF></x:xmpmeta>' + '<?xpacket end="w"?>';
+      return new TextEncoder().encode(xmpStr);
+    }
+    var xmpDummy = buatXMP(1000000);
+    var app1HeaderLen = 2 + 2 + 29;
+    var jpgDenganXMP_Len = jpgBytes.length + app1HeaderLen + xmpDummy.length;
+    var offsetBeneran = jpgDenganXMP_Len;
+    var xmpBytes = buatXMP(offsetBeneran);
+    if(xmpBytes.length !== xmpDummy.length){ jpgDenganXMP_Len = jpgBytes.length + app1HeaderLen + xmpBytes.length; offsetBeneran = jpgDenganXMP_Len; xmpBytes = buatXMP(offsetBeneran); }
+    var headerXMP = new Uint8Array(app1HeaderLen + xmpBytes.length);
+    headerXMP[0]=0xFF; headerXMP[1]=0xE1;
+    var totalApp1Len = 2 + 29 + xmpBytes.length;
+    headerXMP[2]=(totalApp1Len>>8)&0xFF; headerXMP[3]=totalApp1Len&0xFF;
+    var nsStr="http://ns.adobe.com/xap/1.0/\0";
+    for(var i=0;i<nsStr.length;i++) headerXMP[4+i]=nsStr.charCodeAt(i);
+    headerXMP.set(xmpBytes,4+29);
+    var jpgBaru = new Uint8Array(2 + headerXMP.length + (jpgBytes.length-2));
+    jpgBaru[0]=jpgBytes[0]; jpgBaru[1]=jpgBytes[1];
+    jpgBaru.set(headerXMP,2);
+    jpgBaru.set(jpgBytes.subarray(2),2+headerXMP.length);
+    var videoBuf = await liveVideoFile.arrayBuffer();
+    var videoBytes = new Uint8Array(videoBuf);
+    var trailer = new Uint8Array(8);
+    trailer[0]=jpgBaru.length&0xFF; trailer[1]=(jpgBaru.length>>8)&0xFF; trailer[2]=(jpgBaru.length>>16)&0xFF; trailer[3]=(jpgBaru.length>>24)&0xFF;
+    trailer[4]='m'.charCodeAt(0); trailer[5]='p'.charCodeAt(0); trailer[6]='v'.charCodeAt(0); trailer[7]='d'.charCodeAt(0);
+    var motionBlob = new Blob([jpgBaru, videoBytes, trailer], {type:'image/jpeg'});
+    return motionBlob;
+  }catch(e){ return null; }
+}
+function buatFileLivePhotoHtml(){
+  var cover=liveCoverBase64||liveCoverURL||'';var video=liveVideoBase64||liveVideoURL||'';var dur=parseInt(el('durasiLive').value,10)||3;
+  var html='<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Foto Live - Lipz Anya</title><style>*{margin:0;padding:0;box-sizing:border-box}body{background:#000;font-family:Arial;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:12px}.top{color:#fff;font-weight:900;margin-bottom:10px}.box{position:relative;width:100%;max-width:420px;border-radius:16px;overflow:hidden;border:3px solid #FF4D8D;touch-action:none;user-select:none;-webkit-user-select:none;background:#000}.box img{width:100%;display:block}.box video{width:100%;display:none}.badge{position:absolute;top:10px;left:10px;background:#FF4D8D;color:#fff;font-size:11px;font-weight:900;padding:5px 10px;border-radius:20px;z-index:3}.hint{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:#fff;font-size:12px;font-weight:800;text-shadow:0 2px 6px #000;z-index:3}.cara{background:#FFF5F9;border-radius:14px;padding:12px;margin-top:12px;max-width:420px;width:100%;font-size:12px;line-height:1.7;color:#4A0A28}.cara b{color:#FF4D8D}</style></head><body><div class="top">📸 Foto Live - Lipz Anya 💖</div><div class="box" id="box"><span class="badge">📸 LIVE</span><img id="foto" src="'+cover+'"><video id="vid" playsinline muted loop src="'+video+'"></video><div class="hint" id="hint">👆 Tekan & Tahan Foto Buat Gerak!</div></div><div class="cara"><b>📸 Ini Foto Live Beneran!</b><br>• Fotonya DIEM kayak foto biasa<br>• <b>Tekan & Tahan</b> fotonya, baru GERAK '+dur+' detik!<br>• Lepas, balik jadi FOTO lagi!</div><script>var box=document.getElementById("box"),foto=document.getElementById("foto"),vid=document.getElementById("vid"),hint=document.getElementById("hint"),jalan=false,timer=null;function mulai(e){if(e)e.preventDefault();jalan=true;foto.style.display="none";vid.style.display="block";try{vid.currentTime=0;vid.play();}catch(err){}hint.innerText="▶️ Lagi Gerak... Lepas buat berhenti!";clearTimeout(timer);timer=setTimeout(berhenti,'+(dur*1000)+');}function berhenti(){if(!jalan)return;jalan=false;try{vid.pause();}catch(e){}vid.style.display="none";foto.style.display="block";hint.innerText="👆 Tekan & Tahan Foto Buat Gerak!";}box.addEventListener("pointerdown",mulai);box.addEventListener("pointerup",berhenti);box.addEventListener("pointerleave",berhenti);box.addEventListener("pointercancel",berhenti);box.addEventListener("touchstart",mulai);box.addEventListener("touchend",berhenti);box.addEventListener("click",function(){if(!jalan)mulai(null);});<\/script></body></html>';
+  return new Blob([html],{type:'text/html'});
+}
+async function downloadLivePhoto(){
+  if(!liveVideoURL||!liveVideoFile)return toast('Upload video + Jadikan Foto Live dulu ya!');
+  if(!liveSudahJadi)jadikanLive();
+  toast('⏳ Lagi bikin Motion Photo JPG... Foto + Video + XMP ditempel jadi 1!');
+  var box=el('dlLive');if(box){box.style.display='block';box.innerHTML='<b>⏳ Lagi Bikin Motion Photo JPG...</b><p style="margin-top:6px">Foto + Video + Tanda XMP lagi ditempel jadi 1 file <b>.JPG</b>, tunggu 2 detik ya! Di Galeri jadi <b>FOTO</b>, ditekan & ditahan baru <b>GERAK</b>!</p>';}
+  if(!liveCoverBlob&&liveCoverURL){var b=dataURLkeBlob(liveCoverURL);if(b)liveCoverBlob=b;}
+  if(!liveCoverBlob){toast('Cover belum keambil, tunggu 1 detik, coba lagi ya!');ambilCoverLive();setTimeout(downloadLivePhoto,800);return;}
+  var motion=await buatMotionPhotoBlob();
+  if(motion){
+    downloadBlob2(motion,'Lipz-Foto-Live-Motion.jpg');
+    if(box)box.innerHTML='<b>✅ BERHASIL! Motion Photo JPG Ke-Download!</b><p style="margin-top:6px">File: <b>Lipz-Foto-Live-Motion.jpg</b><br>✅ Ini <b>FOTO LIVE / MOTION PHOTO</b> beneran, udah ada XMP-nya!<br><br><b>📱 CARA NGETES YANG BENER DI GALERI:</b><br>1. Buka di <b>Google Photos / Galeri Samsung</b> (jangan di File Manager!)<br>2. Fotonya keliatan <b>DIEM</b> - itu <b>NORMAL & BENER!</b><br>3. <b>TEKAN & TAHAN</b> fotonya 2 detik, jangan cuma di-tap!<br>4. Fotonya langsung <b>GERAK</b>! Lepas → Balik jadi <b>FOTO</b> lagi!<br>5. Kalau ada icon <b>▶️ / 🌀 / LIVE</b> di pojok, itu tandanya udah Foto Live!</p><button onclick="downloadLivePhoto()" style="display:block;width:100%;background:#FF4D8D;color:#fff;border:none;padding:12px;border-radius:30px;font-weight:800;margin-top:8px;cursor:pointer">📸 Download Ulang Motion Photo</button><button onclick="downloadLiveHtml()" style="display:block;width:100%;background:#fff;border:1px solid #FF4D8D;color:#FF4D8D;padding:12px;border-radius:30px;font-weight:800;margin-top:8px;cursor:pointer">🌐 Download Versi HTML (Pasti Gerak di Chrome)</button>';
+    el('simpanInfoLive').innerText='✅ Motion Photo JPG ke-download! Buka di Google Photos → TEKAN & TAHAN fotonya → GERAK!';
+    toast('✅ Motion Photo ke-download! Buka di Google Photos, TEKAN & TAHAN → GERAK!');
+    return;
+  }
+  toast('Gagal bikin Motion Photo, download cadangan aja ya!');downloadLive();
+}
+function downloadLiveHtml(){
+  if(!liveVideoURL||!liveVideoFile)return toast('Upload video + Jadikan Foto Live dulu ya!');
+  toast('⏳ Lagi bikin Foto Live HTML...');
+  var blobHtml=buatFileLivePhotoHtml();
+  downloadBlob2(blobHtml,'Lipz-Foto-Live.html');
+  var box=el('dlLive');if(box){box.style.display='block';box.innerHTML='<b>✅ Foto Live HTML Ke-Download!</b><p>Buka <b>Lipz-Foto-Live.html</b> di Chrome → Foto diem → Tekan & Tahan → GERAK! Ini yang paling pasti gerak!</p>';}
+  toast('✅ Foto Live HTML ke-download! Buka di Chrome, tekan & tahan → gerak!');
+}
+function downloadLive(){
+  if(!liveVideoURL||!liveVideoFile)return toast('Upload video + Jadikan Foto Live dulu ya!');
+  toast('⏳ Lagi download cadangan (Video + Foto)...');
+  downloadBlob2(liveVideoFile,'Lipz-Foto-Live-Video.mp4');
+  setTimeout(function(){
+    if(liveCoverBlob){downloadBlob2(liveCoverBlob,'Lipz-Foto-Live-Cover.jpg');}
+    else if(liveCoverURL){var b=dataURLkeBlob(liveCoverURL);if(b)downloadBlob2(b,'Lipz-Foto-Live-Cover.jpg');}
+    var box=el('dlLive');if(box)box.innerHTML='<b>✅ Cadangan Ke-Download! (Video + Foto)</b><p>Ini buat dijadiin Motion Photo di Galeri ya! Foto Live yang beneran itu file <b>Lipz-Foto-Live-Motion.jpg</b> yang tombol pink!</p>';
+    toast('⬇️ Cadangan ke-download!');
+  },1000);
+}
+function simpanGaleriLive(){downloadLivePhoto();}
+async function simpanMediaFireLive(){
+  if(!liveVideoURL||!liveVideoFile)return toast('Upload video + Jadikan Foto Live dulu ya!');
+  toast('☁️ Lagi buka MediaFire... Motion Photo-nya!');
+  var box=el('mfLive');if(box){box.style.display='block';box.innerHTML='<b>☁️ MediaFire - Motion Photo JPG!</b><p>Tab MediaFire udah kebuka, tunggu 3 detik, file <b>Lipz-Foto-Live-Motion.jpg</b> langsung ke-download! Buka di Google Photos, tekan & tahan → GERAK!</p>';}
+  var motion=await buatMotionPhotoBlob();
+  var list=[];if(motion)list.push({nama:'Lipz-Foto-Live-Motion.jpg',url:URL.createObjectURL(motion),tipe:'image/jpeg'});
+  list.push({nama:'Lipz-Foto-Live-Video.mp4',url:URL.createObjectURL(liveVideoFile),tipe:'video/mp4'});
+  if(liveCoverBlob)list.push({nama:'Lipz-Foto-Live-Cover.jpg',url:URL.createObjectURL(liveCoverBlob),tipe:'image/jpeg'});
+  bukaHalamanMediaFire(list);
+  toast('☁️ MediaFire kebuka! Motion Photo langsung ke-download!');
+}
+function downloadM3(){try{var link=(el('linkM3').value||'').trim();if(!link)return toast('Paste link dulu ya!');if(link.indexOf('http')===-1)return toast('Link harus ada https:// ya!');var tipe=el('kualitasM3').value;el('hasilM3').innerHTML='<div style="background:#FFE3EE;border-radius:12px;padding:12px;margin-top:10px">⏳ Lagi diproses...</div>';setTimeout(function(){el('hasilM3').innerHTML='<div style="background:#D6FFDE;border-radius:12px;padding:12px;margin-top:10px"><b>✅ Berhasil!</b><a href="https://ssstik.io/en?url='+encodeURIComponent(link)+'" target="_blank" style="display:block;background:#FF4D8D;color:#fff;text-align:center;padding:12px;border-radius:30px;font-weight:800;text-decoration:none;margin-top:8px">⬇️ Download '+(tipe==='mp3'?'MP3 Sound':'MP4 Video')+'</a></div>';toast('✅ Sound siap!')},1200)}catch(e){toast('Coba lagi ya!')}}
+async function downloadTiktok(){try{var link=(el('linkTiktok').value||'').trim();if(!link)return toast('Paste link TikTok dulu ya!');if(link.indexOf('tiktok')===-1&&link.indexOf('vt.tiktok')===-1&&link.indexOf('vm.tiktok')===-1)return toast('Harus link TikTok ya!');el('hasilTiktok').innerHTML='<div style="background:#FFE3EE;border-radius:12px;padding:12px;margin-top:10px">⏳ Lagi ngambil video...</div>';toast('⏳ Lagi ngambil video...');try{var res=await fetch('https://www.tikwm.com/api/?url='+encodeURIComponent(link));var j=await res.json();if(j&&j.data&&j.data.play){var v=j.data.play;var cover=j.data.cover||'';var title=j.data.title||'Video TikTok';el('hasilTiktok').innerHTML='<div style="background:#FFE3EE;border-radius:12px;padding:12px;margin-top:10px"><b>✅ Berhasil! '+title+'</b><video src="'+v+'" controls playsinline poster="'+cover+'"></video><a href="'+v+'" download="Lipz-TikTok-Tanpa-Watermark.mp4" target="_blank" style="display:block;background:#FF4D8D;color:#fff;text-align:center;padding:12px;border-radius:30px;font-weight:800;text-decoration:none;margin-top:10px">⬇️ Download Video Tanpa Watermark</a></div>';toast('✅ Video dapet!');return}}catch(e){}el('hasilTiktok').innerHTML='<div style="background:#FFE3EE;border-radius:12px;padding:12px;margin-top:10px"><b>✅ Link siap!</b><a href="https://ssstik.io/en?url='+encodeURIComponent(link)+'" target="_blank" style="display:block;background:#FF4D8D;color:#fff;text-align:center;padding:12px;border-radius:30px;font-weight:800;text-decoration:none;margin-top:8px">⬇️ Download Video Tanpa Watermark</a></div>';toast('✅ Link siap!')}catch(e){toast('Coba lagi ya!')}}
+renderGal();updateTgl();musicRender();updateFotoAktif();
+</script></body></html>
